@@ -19,7 +19,7 @@ jobs:
           java-version: '17'
 
       - name: Extract ZIP
-        run: unzip -o PHA_MEDIA_V33_MOBILE_PREPARASYON.zip -d mobile
+        run: unzip -o PHA_MEDIA_V33_LOGO_KORI*.zip -d mobile
 
       - uses: gradle/actions/setup-gradle@v4
         with:
