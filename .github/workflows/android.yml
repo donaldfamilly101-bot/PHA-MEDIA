@@ -51,7 +51,7 @@ jobs:
           printf '%s' "$PHA_KEYSTORE_B64" | base64 -d > "$PHA_KEYSTORE"
           chmod 600 "$PHA_KEYSTORE"
           trap 'rm -f "$PHA_KEYSTORE"' EXIT
-          gradle -p mobile/android :app:assembleDebug :app:bundleRelease
+          gradle -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" --max-workers=2 --no-daemon -p mobile/android :app:assembleDebug :app:bundleRelease
           AAB=mobile/android/app/build/outputs/bundle/release/app-release.aab
           jarsigner -verify "$AAB"
           keytool -printcert -jarfile "$AAB" | grep -F 'C3:00:02:3E:22:07:E8:E0:F3:D7:68:6B:AB:F8:60:E4:7A:59:CA:6A:EC:5F:B8:AC:DB:4D:28:21:8E:DD:F1:C0'
