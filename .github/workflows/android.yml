@@ -1,11 +1,12 @@
 
-name: PHA-MEDIA Android
+name: PHA-MEDIA Android V34
 
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/android.yml'
+      - 'PHA_MEDIA_V34_API36_SOURCE.zip'
 
 jobs:
   build:
@@ -20,12 +21,13 @@ jobs:
           java-version: '17'
 
       - name: Extract ZIP
-        run: unzip -o PHA_MEDIA_V33_LOGO_KORIJE.zip -d mobile
+        run: unzip -o PHA_MEDIA_V34_API36_SOURCE.zip -d mobile
 
       - name: Update Android configuration
         run: |
           sed -i 's/8.7.3/8.10.1/g' mobile/android/build.gradle
-          sed -i 's/compileSdk 35/compileSdk 36/g; s/minSdk 23/minSdk 24/g; s/targetSdk 35/targetSdk 36/g; s/versionCode 1/versionCode 2/g' mobile/android/app/build.gradle
+          sed -i -E 's/compileSdk [0-9]+/compileSdk 36/g; s/minSdk [0-9]+/minSdk 24/g; s/targetSdk [0-9]+/targetSdk 36/g; s/versionCode [0-9]+/versionCode 3/g' mobile/android/app/build.gradle
+          echo "android.useAndroidX=true" >> mobile/android/gradle.properties
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -44,7 +46,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PHA-MEDIA-V33-API36
+          name: PHA-MEDIA-V34-API36
           path: |
             mobile/android/app/build/outputs/apk/debug/*.apk
             mobile/android/app/build/outputs/bundle/release/*.aab
